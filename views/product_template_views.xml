@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_ficha" model="ir.ui.view">
+        <field name="name">product.template.form.ficha</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- Marca y SKU junto a la Categoría (ancla estable en 18/19) -->
+            <field name="categ_id" position="after">
+                <field name="brand_id"/>
+                <field name="sku"/>
+            </field>
+
+            <!-- Pestaña Ficha técnica -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Ficha técnica" name="ficha_specs">
+                    <group>
+                        <group string="Identificación del fabricante">
+                            <field name="manufacturer"/>
+                            <field name="mpn"/>
+                            <field name="model_name"/>
+                        </group>
+                        <group string="Dimensiones">
+                            <field name="length"/>
+                            <field name="width"/>
+                            <field name="height"/>
+                            <field name="dim_uom"/>
+                        </group>
+                        <group string="Uso y garantía">
+                            <field name="storage_conditions"/>
+                            <field name="warranty_months"/>
+                            <field name="warranty_text"/>
+                        </group>
+                        <group string="Envase (Ley REP)">
+                            <field name="packaging_material"/>
+                            <field name="recyclable"/>
+                            <field name="recycled_content"/>
+                        </group>
+                        <group string="Cumplimiento regulatorio">
+                            <field name="regulatory_number"/>
+                            <field name="certifications"/>
+                            <field name="norm_references"/>
+                        </group>
+                        <group string="Seguridad (SGA / manejo)">
+                            <field name="hazard_class"/>
+                            <field name="sds_url" widget="url"/>
+                        </group>
+                    </group>
+
+                    <separator string="Modo de empleo / Instrucciones"/>
+                    <field name="usage_instructions"/>
+
+                    <separator string="Advertencias y precauciones"/>
+                    <field name="warning_text" placeholder="Precauciones de uso, EPP requerido, primeros auxilios..."/>
+
+                    <separator string="Alimentario (si aplica)"/>
+                    <group>
+                        <field name="ingredients" placeholder="Ingredientes en orden descendente..."/>
+                        <field name="allergens"/>
+                    </group>
+
+                    <separator string="Especificaciones técnicas (líneas)"/>
+                    <field name="spec_ids">
+                        <list string="Especificaciones" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" placeholder="Grupo (ej. Rendimiento)"/>
+                            <field name="name" placeholder="Característica (ej. Par máximo)"/>
+                            <field name="value" placeholder="Valor (ej. 66)"/>
+                            <field name="unit" placeholder="Unidad (ej. Nm)"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">
+                        Cada producto lleva SOLO sus especificaciones. El grupo agrupa/ordena las specs
+                        en la ficha técnica según el estándar (Especificaciones, Rendimiento, Dimensiones,
+                        Seguridad, Cumplimiento, etc.). Sin explosión de campos.
+                    </p>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

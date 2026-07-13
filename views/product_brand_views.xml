@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_brand_view_list" model="ir.ui.view">
+        <field name="name">product.brand.list</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <list string="Marcas">
+                <field name="name"/>
+                <field name="website"/>
+                <field name="product_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_brand_view_form" model="ir.ui.view">
+        <field name="name">product.brand.form</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <form string="Marca">
+                <sheet>
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nombre de la marca..."/></h1>
+                    </div>
+                    <group>
+                        <field name="website" widget="url"/>
+                        <field name="active"/>
+                        <field name="product_count"/>
+                    </group>
+                    <separator string="Descripción de la empresa"/>
+                    <field name="description" placeholder="Reseña de la marca / empresa fabricante (aparece en la ficha técnica)..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_brand_view_search" model="ir.ui.view">
+        <field name="name">product.brand.search</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Archivadas" name="inactive" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="product_brand_action" model="ir.actions.act_window">
+        <field name="name">Marcas</field>
+        <field name="res_model">product.brand</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primera marca</p>
+            <p>Administra las marcas como las categorías: con logo y reseña de la empresa,
+               reutilizables en todos los productos.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_product_brand"
+              name="Marcas"
+              parent="stock.menu_stock_root"
+              action="product_brand_action"
+              sequence="95"/>
+
+</odoo>

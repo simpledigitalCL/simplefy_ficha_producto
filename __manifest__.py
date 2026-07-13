@@ -37,5 +37,5 @@ Compatible Odoo 18 / 19 (vistas con ``<list>``, sin ``attrs``/``states``).
         "views/product_template_views.xml",
     ],
     "installable": True,
-    "application": True,
+    "application": False,
 }

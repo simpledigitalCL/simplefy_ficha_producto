@@ -1,6 +1,6 @@
 {
     "name": "Simplefy · Ficha Técnica de Producto",
-    "version": "1.1.0",
+    "version": "19.0.1.0.0",
     "summary": "Marca (con logo y reseña), SKU/MPN/modelo, especificaciones por líneas y un set "
                "estándar de campos de ficha técnica (cumplimiento regulatorio, seguridad SGA, "
                "alimentario, envase REP, garantía, dimensiones, modo de empleo) para product.template. "

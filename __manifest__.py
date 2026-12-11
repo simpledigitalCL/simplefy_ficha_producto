@@ -29,7 +29,7 @@ Compatible Odoo 18 / 19 (vistas con ``<list>``, sin ``attrs``/``states``).
     "author": "Simpledigital",
     "website": "https://simpledigital.cl",
     "category": "Inventory/Product",
-    "license": "LGPL-3",
+    "license": "OPL-1",
     "depends": ["product", "stock"],
     "data": [
         "security/ir.model.access.csv",
